@@ -7,7 +7,17 @@ Thanks for helping improve the OpenLux integrations. Bug reports, fixes and new 
 - `packages/<name>/` — one folder per published plugin, each with its own `package.json`, README and tests.
 - `examples/<tool>/` — copy-paste configs for tools that only need a base URL and a key.
 
-Model names, base URLs and API formats should be defined once and shared, not copied into each package.
+Model names, base URLs and API formats are defined once in `packages/shared` and bundled into each plugin; do not copy them into a package.
+
+## Development
+
+You need Node.js 22.18 or later. Tests use the built-in `node:test` runner and run the TypeScript sources directly.
+
+```bash
+npm ci
+npm run check        # type check + tests
+npm run sync-models  # refresh packages/shared/models.json from the public catalog
+```
 
 ## Pull requests
 

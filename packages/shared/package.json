@@ -1,0 +1,12 @@
+{
+  "name": "@openlux-integrations/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Constants, model list and helpers shared by the OpenLux plugins. Bundled into each plugin, not published on its own.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./models.json": "./models.json"
+  }
+}

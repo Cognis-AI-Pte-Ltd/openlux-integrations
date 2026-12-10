@@ -9,7 +9,20 @@ permissions:
   contents: read
 
 jobs:
-  # Build and test jobs for each package are added together with the package.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22.18', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+
   secrets:
     runs-on: ubuntu-latest
     steps:
