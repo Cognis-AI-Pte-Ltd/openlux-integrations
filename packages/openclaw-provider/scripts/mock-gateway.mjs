@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 // Not a real key: only this mock accepts it.
 export const MOCK_KEY = 'sk-smoke-test-key-not-real-0001';
+// Also not a real key: the mock answers 401 to it, to test the fallback list.
+export const REJECTED_KEY = 'sk-wrong-key-for-the-mock';
 
 export const MOCK_MODELS = [
   { id: 'claude-sonnet-5-5', supported_endpoint_types: ['openai', 'anthropic'], model_type: '对话' },

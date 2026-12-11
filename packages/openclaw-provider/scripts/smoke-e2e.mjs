@@ -27,7 +27,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { MOCK_KEY, MOCK_MODELS, startMockGateway } from './mock-gateway.mjs';
+import { MOCK_KEY, MOCK_MODELS, REJECTED_KEY, startMockGateway } from './mock-gateway.mjs';
 
 const exec = promisify(execFile);
 const pkgDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -66,7 +66,7 @@ try {
   for (const m of live.models) assert.notEqual(m.name, m.key.slice('openlux/'.length));
   console.log(`ok   live list: ${live.models.map((m) => m.name).join(', ')}`);
 
-  const fallback = json(await openclaw(['models', 'list', '--provider', 'openlux', '--refresh', '--json'], { OPENLUX_API_KEY: 'sk-rejected-placeholder-0000' }));
+  const fallback = json(await openclaw(['models', 'list', '--provider', 'openlux', '--refresh', '--json'], { OPENLUX_API_KEY: REJECTED_KEY }));
   assert.ok(fallback.models.length > chatIds.length, 'built-in list offered when the key is rejected');
   console.log(`ok   rejected key: built-in list of ${fallback.models.length} models`);
 
