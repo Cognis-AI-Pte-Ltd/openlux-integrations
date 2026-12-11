@@ -108,8 +108,11 @@ describe('fetchAvailableModels', () => {
         {
           data: [
             { id: known.id },
-            { id: 'brand-new', supported_endpoint_types: ['anthropic', 'gemini'] },
+            { id: 'brand-new', supported_endpoint_types: ['anthropic', 'gemini'], model_type: '对话' },
             { id: 'brand-new' },
+            { id: 'an-image-model', supported_endpoint_types: ['openai', 'image-generation'], model_type: '图像' },
+            { id: 'gemini-only', supported_endpoint_types: ['gemini'] },
+            { id: 'chat-en', model_type: 'chat' },
             { id: '' },
             {},
           ],
@@ -121,7 +124,7 @@ describe('fetchAvailableModels', () => {
     assert.equal(seen.auth, 'Bearer sk-test');
     assert.deepEqual(
       models.map((m) => m.id),
-      [known.id, 'brand-new'],
+      [known.id, 'brand-new', 'chat-en'],
     );
     assert.deepEqual(models[0], known);
     assert.deepEqual(models[1]!.formats, ['anthropic']);

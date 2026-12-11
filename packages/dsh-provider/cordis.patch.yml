@@ -1,0 +1,12 @@
+# Bundle layer installed by `dsh plugin add`.
+#
+# Adds the OpenLux provider route:
+#
+#   openlux-api   https://api.openlux.ai   key reference OPENLUX_DSH_API_KEY
+#
+# Paste the key in Settings → Models or on the plugin's page, or set OPENLUX_API_KEY
+# in the launching environment; this file never carries a key value.
+# A profile's own cordis.patch.yml can override this row by id.
+- insert:
+    - id: openlux
+      name: '@openlux/dsh-provider'

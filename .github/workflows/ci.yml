@@ -22,6 +22,25 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - run: npm pack --dry-run -w @openlux/dsh-provider
+
+  # The DSH plugin on the real engine: packed tarball, isolated DSH_HOME, local mock of the OpenLux API.
+  dsh-e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dsh: ['0.2.1-rc.2', '0.2.2-rc.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # `dsh plugin add` drives pnpm, which the runner image does not ship.
+      - run: npm install --global pnpm @deepseek-ai/dsh@${{ matrix.dsh }}
+      - run: npm run smoke:e2e -w @openlux/dsh-provider
 
   secrets:
     runs-on: ubuntu-latest

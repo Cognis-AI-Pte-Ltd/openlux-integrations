@@ -4,8 +4,8 @@ Plugins that are published to a registry live here, one folder per package.
 
 | Folder | Target | Published to |
 | --- | --- | --- |
-| `openclaw-provider/` | [OpenClaw](https://github.com/openclaw/openclaw) | ClawHub |
-| `dsh-plugin/` | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | npm, listed in awesome-dsh-plugin |
+| `openclaw-provider/` | [OpenClaw](https://github.com/openclaw/openclaw) | ClawHub (`@openlux/openclaw-provider`) |
+| `dsh-provider/` | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | npm (`@openlux/dsh-provider`), listed in awesome-dsh-plugin |
 | `shared/` | Constants, default model list and helpers used by both plugins | Not published; bundled into each plugin |
 
 The two plugins are work in progress.

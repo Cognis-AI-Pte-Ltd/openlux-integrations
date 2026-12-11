@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenLux",
+    "description": "Adds OpenLux models to the model picker.",
+    "detail": "docs/quickstart.en.md"
+  }
+}
