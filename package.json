@@ -11,7 +11,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "sync-models": "node scripts/sync-models.mjs",
+    "sync-models": "node scripts/sync-models.mjs && npm run sync-manifest -w @openlux/openclaw-provider",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"packages/*/test/**/*.test.ts\"",
     "check": "npm run typecheck && npm test"
