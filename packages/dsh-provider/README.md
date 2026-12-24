@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-[OpenLux](https://www.openlux.ai/?utm_source=deepseek-harness) model provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): adds OpenLux models to the DSH model picker.
+[OpenLux](https://www.openlux.ai/?channel=c_ucdz5wxa&utm_source=deepseek-harness) model provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): adds OpenLux models to the DSH model picker.
 
 OpenLux is an API gateway that serves Claude, GPT, Gemini, DeepSeek and other models through OpenAI- and Anthropic-compatible endpoints with one key.
 
@@ -23,7 +23,7 @@ Requires DSH `>=0.2.1-rc.1 <0.3.0`.
 ## Set your key
 
 1. Open **Plugins → OpenLux**.
-2. Paste your API key and click **Verify and save**. Keys start with `sk-` and are created in the [OpenLux console](https://www.openlux.ai/?utm_source=deepseek-harness).
+2. Paste your API key and click **Verify and save**. Keys start with `sk-` and are created in the [OpenLux console](https://www.openlux.ai/?channel=c_ucdz5wxa&utm_source=deepseek-harness).
 3. In a conversation, click the model name at the bottom right of the composer and pick a model from the **OpenLux** group. No restart is needed.
 
 The same field is in the OpenLux row of **Settings → Models**. The key is checked against OpenLux before it is saved and kept in the DSH credential store under `OPENLUX_DSH_API_KEY`; it is never written to a config file.

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-在 [OpenClaw](https://openclaw.ai) 里用一个 [OpenLux](https://www.openlux.ai/?utm_source=openclaw) Key 调用 Claude、GPT、Gemini、DeepSeek 等模型。插件会实时读取你的 Key 能调用的对话模型。
+在 [OpenClaw](https://openclaw.ai) 里用一个 [OpenLux](https://www.openlux.ai/?channel=c_fq4uysaz&utm_source=openclaw) Key 调用 Claude、GPT、Gemini、DeepSeek 等模型。插件会实时读取你的 Key 能调用的对话模型。
 
 ## 安装
 
@@ -17,7 +17,7 @@ openclaw gateway restart
 
 ## 设置 Key
 
-先在 <https://www.openlux.ai/?utm_source=openclaw> 创建 Key，然后在 `openclaw onboard` 里选 **OpenLux API key**，或者不经提示直接传入：
+先在 <https://www.openlux.ai/?channel=c_fq4uysaz&utm_source=openclaw> 创建 Key，然后在 `openclaw onboard` 里选 **OpenLux API key**，或者不经提示直接传入：
 
 ```bash
 openclaw onboard --non-interactive --accept-risk \

@@ -2,12 +2,12 @@ import { SITE_URL } from './constants.ts';
 
 /**
  * Where each integration links new users. `channel` is the OpenLux invite-channel code
- * (c_xxxxxxxx) that attributes sign-ups and top-ups; it is filled in once the channel exists.
- * `source` goes into utm_source.
+ * (c_xxxxxxxx) that attributes sign-ups and top-ups; the site keeps it from whichever page
+ * the link opens. `source` goes into utm_source.
  */
 export const SIGNUP_SOURCES = {
-  openclaw: { source: 'openclaw', channel: undefined },
-  'deepseek-harness': { source: 'deepseek-harness', channel: undefined },
+  openclaw: { source: 'openclaw', channel: 'c_fq4uysaz' },
+  'deepseek-harness': { source: 'deepseek-harness', channel: 'c_ucdz5wxa' },
 } as const satisfies Record<string, { source: string; channel: string | undefined }>;
 
 export type SignupSource = keyof typeof SIGNUP_SOURCES;

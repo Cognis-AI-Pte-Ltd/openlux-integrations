@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）的 [OpenLux](https://www.openlux.ai/?utm_source=deepseek-harness) 模型提供商插件：把 OpenLux 的模型加进 DSH 的模型选择器。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）的 [OpenLux](https://www.openlux.ai/?channel=c_ucdz5wxa&utm_source=deepseek-harness) 模型提供商插件：把 OpenLux 的模型加进 DSH 的模型选择器。
 
 OpenLux 是一个 API 网关，一把密钥就能通过 OpenAI 和 Anthropic 兼容接口调用 Claude、GPT、Gemini、DeepSeek 等模型。
 
@@ -23,7 +23,7 @@ dsh plugin --profile web add @openlux/dsh-provider@0.1.0
 ## 设置密钥
 
 1. 打开 **插件 → OpenLux**。
-2. 粘贴 API 密钥，点 **验证并保存**。密钥以 `sk-` 开头，在 [OpenLux 控制台](https://www.openlux.ai/?utm_source=deepseek-harness) 创建。
+2. 粘贴 API 密钥，点 **验证并保存**。密钥以 `sk-` 开头，在 [OpenLux 控制台](https://www.openlux.ai/?channel=c_ucdz5wxa&utm_source=deepseek-harness) 创建。
 3. 回到对话，点输入框右下角的模型名，在 **OpenLux** 分组里选一个模型。不用重启。
 
 **设置 → 模型** 的 OpenLux 一行里也有同样的输入框。密钥保存前会先拿去 OpenLux 验证，保存在 DSH 的凭据库里（名字是 `OPENLUX_DSH_API_KEY`），不会写进配置文件。

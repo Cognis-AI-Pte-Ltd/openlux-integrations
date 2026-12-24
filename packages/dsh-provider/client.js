@@ -32,7 +32,7 @@ window.__ModuleLoader__.load({
     const ROUTE = 'openlux-api';
     const KEY_REF = 'OPENLUX_DSH_API_KEY';
     // Tagged so sign-ups from the plugin's "Get a key" link can be told apart on the site.
-    const CONSOLE_URL = 'https://www.openlux.ai/?utm_source=deepseek-harness';
+    const CONSOLE_URL = 'https://www.openlux.ai/?channel=c_ucdz5wxa&utm_source=deepseek-harness';
 
     const ZH = {
       ready: (n) => `已配置，可用 ${n} 个模型。`,

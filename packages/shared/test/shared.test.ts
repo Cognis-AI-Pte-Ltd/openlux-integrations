@@ -162,4 +162,9 @@ describe('signupUrl', () => {
     assert.equal(url.origin, 'https://www.openlux.ai');
     assert.equal(url.searchParams.get('utm_source'), 'openclaw');
   });
+
+  it('carries each integration\'s invite channel', () => {
+    assert.equal(new URL(signupUrl('openclaw')).searchParams.get('channel'), 'c_fq4uysaz');
+    assert.equal(new URL(signupUrl('deepseek-harness')).searchParams.get('channel'), 'c_ucdz5wxa');
+  });
 });

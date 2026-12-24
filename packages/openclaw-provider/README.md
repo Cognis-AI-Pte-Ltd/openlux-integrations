@@ -2,7 +2,7 @@
 
 [中文](README.zh.md)
 
-Use [OpenLux](https://www.openlux.ai/?utm_source=openclaw) models in [OpenClaw](https://openclaw.ai) with one API key: Claude, GPT, Gemini, DeepSeek and more. The plugin lists the chat models your key can call, read live from OpenLux.
+Use [OpenLux](https://www.openlux.ai/?channel=c_fq4uysaz&utm_source=openclaw) models in [OpenClaw](https://openclaw.ai) with one API key: Claude, GPT, Gemini, DeepSeek and more. The plugin lists the chat models your key can call, read live from OpenLux.
 
 ## Install
 
@@ -17,7 +17,7 @@ OpenClaw asks you to confirm the plugin's capabilities during install (`--accept
 
 ## Set your key
 
-Create a key at <https://www.openlux.ai/?utm_source=openclaw>, then pick **OpenLux API key** during `openclaw onboard`, or pass it without prompts:
+Create a key at <https://www.openlux.ai/?channel=c_fq4uysaz&utm_source=openclaw>, then pick **OpenLux API key** during `openclaw onboard`, or pass it without prompts:
 
 ```bash
 openclaw onboard --non-interactive --accept-risk \
