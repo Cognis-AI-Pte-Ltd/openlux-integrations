@@ -1,0 +1,957 @@
+{
+  "openclawVersion": "2026.12.7",
+  "vendors": [
+    "anthropic",
+    "openai",
+    "deepseek",
+    "google"
+  ],
+  "models": {
+    "claude-haiku-5-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Haiku 5.5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "capable"
+      }
+    },
+    "claude-opus-5-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Opus 5.5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-fable-5-1": {
+      "api": "anthropic-messages",
+      "name": "Claude Fable 5.1",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-fable-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Fable 5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-opus-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Opus 5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-sonnet-5-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Sonnet 5.5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-sonnet-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Sonnet 5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-mythos-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Mythos 5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-opus-4-8": {
+      "api": "anthropic-messages",
+      "name": "Claude Opus 4.8",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "claude-haiku-4-5": {
+      "api": "anthropic-messages",
+      "name": "Claude Haiku 4.5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 200000,
+      "maxTokens": 64000,
+      "compat": {
+        "codeMode": "capable"
+      }
+    },
+    "gpt-daybreak-blue-latest": {
+      "api": "openai-responses",
+      "name": "Daybreak Blue",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false
+      }
+    },
+    "gpt-daybreak-red-latest": {
+      "api": "openai-responses",
+      "name": "Daybreak Red",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 400000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false
+      }
+    },
+    "gpt-6.2-astra": {
+      "api": "openai-responses",
+      "name": "GPT-6.2 Astra",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "defaultThinkingLevel": "medium",
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred",
+        "cachesInstructions": false
+      }
+    },
+    "gpt-6.2-sol": {
+      "api": "openai-responses",
+      "name": "GPT-6.2 Sol",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "defaultThinkingLevel": "medium",
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred",
+        "cachesInstructions": false
+      }
+    },
+    "gpt-6-astra": {
+      "api": "openai-responses",
+      "name": "GPT-6 Astra",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-6.1-sol": {
+      "api": "openai-responses",
+      "name": "GPT-6.1 Sol",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-6.1-terra": {
+      "api": "openai-responses",
+      "name": "GPT-6.1 Terra",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "defaultThinkingLevel": "medium",
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false
+      }
+    },
+    "gpt-6-sol": {
+      "api": "openai-responses",
+      "name": "GPT-6 Sol",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-6-luna": {
+      "api": "openai-responses",
+      "name": "GPT-6 Luna",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": "low",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.6-sol": {
+      "api": "openai-responses",
+      "name": "GPT-5.6 Sol",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.6-terra": {
+      "api": "openai-responses",
+      "name": "GPT-5.6 Terra",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.6-luna": {
+      "api": "openai-responses",
+      "name": "GPT-5.6 Luna",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "thinkingLevelMap": {
+        "off": "none",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "compat": {
+        "supportsReasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "supportsTemperature": false,
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.5": {
+      "api": "openai-responses",
+      "name": "GPT-5.5",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.5-pro": {
+      "api": "openai-responses",
+      "name": "GPT-5.5 Pro",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gpt-5.4": {
+      "api": "openai-responses",
+      "name": "GPT-5.4",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000
+    },
+    "gpt-5.4-pro": {
+      "api": "openai-responses",
+      "name": "GPT-5.4 Pro",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "maxTokens": 128000
+    },
+    "gpt-5.4-mini": {
+      "api": "openai-responses",
+      "name": "GPT-5.4 Mini",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 400000,
+      "maxTokens": 128000
+    },
+    "gpt-5.4-nano": {
+      "api": "openai-responses",
+      "name": "GPT-5.4 Nano",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 400000,
+      "maxTokens": 128000
+    },
+    "gpt-4.1": {
+      "api": "openai-responses",
+      "name": "GPT-4.1",
+      "reasoning": false,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1047576,
+      "maxTokens": 32768
+    },
+    "deepseek-v4-flash": {
+      "api": "openai-completions",
+      "name": "DeepSeek V4.1 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 384000,
+      "thinkingLevelMap": {
+        "xhigh": "high",
+        "max": "max"
+      },
+      "compat": {
+        "requiresReasoningContentOnAssistantMessages": true,
+        "supportsUsageInStreaming": true,
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens",
+        "codeMode": "preferred"
+      }
+    },
+    "deepseek-v4-pro": {
+      "api": "openai-completions",
+      "name": "DeepSeek V4 Pro",
+      "reasoning": true,
+      "input": [
+        "text"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 384000,
+      "thinkingLevelMap": {
+        "xhigh": "high",
+        "max": "max"
+      },
+      "compat": {
+        "requiresReasoningContentOnAssistantMessages": true,
+        "supportsUsageInStreaming": true,
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens",
+        "codeMode": "preferred",
+        "defaultThinkingLevel": "high"
+      }
+    },
+    "deepseek-v4-flash-vision-exp": {
+      "api": "openai-completions",
+      "name": "DeepSeek V4.1 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 384000,
+      "thinkingLevelMap": {
+        "xhigh": "high",
+        "max": "max"
+      },
+      "compat": {
+        "requiresReasoningContentOnAssistantMessages": true,
+        "supportsUsageInStreaming": true,
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens",
+        "codeMode": "preferred",
+        "defaultThinkingLevel": "high"
+      }
+    },
+    "deepseek-flash": {
+      "api": "openai-completions",
+      "name": "DeepSeek V4.1 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1000000,
+      "maxTokens": 384000,
+      "thinkingLevelMap": {
+        "xhigh": "high",
+        "max": "max"
+      },
+      "compat": {
+        "requiresReasoningContentOnAssistantMessages": true,
+        "supportsUsageInStreaming": true,
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens",
+        "codeMode": "preferred",
+        "defaultThinkingLevel": "high"
+      }
+    },
+    "gemini-4-argon": {
+      "api": "google-generative-ai",
+      "name": "Gemini 4 Argon",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-4-hydrogen": {
+      "api": "google-generative-ai",
+      "name": "Gemini 4 Hydrogen",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-4-neon": {
+      "api": "google-generative-ai",
+      "name": "Gemini 4 Neon",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-4-carbon": {
+      "api": "google-generative-ai",
+      "name": "Gemini 4 Carbon",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null,
+        "xhigh": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-flash-lite-latest": {
+      "api": "google-generative-ai",
+      "name": "Gemini Flash-Lite Latest",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "xhigh": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-2.5-pro": {
+      "api": "google-generative-ai",
+      "name": "Gemini 2.5 Pro",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536
+    },
+    "gemini-2.5-flash": {
+      "api": "google-generative-ai",
+      "name": "Gemini 2.5 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536
+    },
+    "gemini-2.5-flash-lite": {
+      "api": "google-generative-ai",
+      "name": "Gemini 2.5 Flash-Lite",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536
+    },
+    "gemini-3.5-flash": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.5 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.6-flash": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.6 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.7-flash": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.7 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.8-flash": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.8 Flash",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "thinkingLevelMap": {
+        "minimal": null
+      },
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.5-flash-lite": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.5 Flash-Lite",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.1 Pro Preview",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3.1 Flash Lite",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-3-flash-preview": {
+      "api": "google-generative-ai",
+      "name": "Gemini 3 Flash Preview",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "compat": {
+        "codeMode": "preferred"
+      }
+    },
+    "gemini-decision-1": {
+      "api": "google-generative-ai",
+      "name": "Gemini Decision 1"
+    }
+  }
+}

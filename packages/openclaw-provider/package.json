@@ -1,0 +1,77 @@
+{
+  "name": "@openlux/openclaw-provider",
+  "version": "0.1.0",
+  "description": "OpenLux model provider for OpenClaw: one API key for Claude, GPT, Gemini, DeepSeek and more, with the models your key can call read live from /v1/models.",
+  "license": "MIT",
+  "author": "Cognis AI Pte. Ltd.",
+  "type": "module",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-provider",
+    "openlux",
+    "llm-provider",
+    "openai-compatible",
+    "anthropic-compatible"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./openclaw.plugin.json": "./openclaw.plugin.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "openclaw.plugin.json",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "sync-manifest": "node scripts/sync-manifest.mjs",
+    "sync-vendor-profiles": "node scripts/sync-vendor-profiles.mjs",
+    "smoke:e2e": "node scripts/smoke-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.7"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations.git",
+    "directory": "packages/openclaw-provider"
+  },
+  "homepage": "https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations/tree/main/packages/openclaw-provider#readme",
+  "bugs": {
+    "url": "https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "provenance": true
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "npmSpec": "@openlux/openclaw-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.12.7"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.7"
+    },
+    "build": {
+      "openclawVersion": "2026.12.7"
+    }
+  }
+}

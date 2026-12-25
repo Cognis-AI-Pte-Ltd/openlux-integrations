@@ -1,0 +1,87 @@
+{
+  "name": "@openlux/dsh-provider",
+  "version": "0.1.0",
+  "description": "OpenLux model provider for DeepSeek Harness: OpenLux models in the model picker, with the key set on the plugin page or in Settings → Models and models read from /v1/models.",
+  "license": "MIT",
+  "author": "Cognis AI Pte. Ltd.",
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "openlux",
+    "llm-provider",
+    "openai-compatible",
+    "anthropic-compatible"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.png",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "client.js",
+    "icon.png",
+    "locale/*.json",
+    "docs/quickstart.*.md",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "smoke:e2e": "node scripts/smoke-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": ">=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@earendil-works/pi-ai": ">=1.0.0 <2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-credentials": { "optional": true },
+    "@deepseek-ai/dsh-llm": { "optional": true },
+    "@deepseek-ai/dsh-llm-pi-ai": { "optional": true },
+    "@deepseek-ai/schemastery": { "optional": true },
+    "@earendil-works/pi-ai": { "optional": true }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations.git",
+    "directory": "packages/dsh-provider"
+  },
+  "homepage": "https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations/tree/main/packages/dsh-provider#readme",
+  "bugs": {
+    "url": "https://github.com/Cognis-AI-Pte-Ltd/openlux-integrations/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "provenance": true
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-models",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "icon": "./icon.png"
+}

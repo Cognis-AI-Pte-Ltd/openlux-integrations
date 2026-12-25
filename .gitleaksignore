@@ -1,0 +1,5 @@
+# False positives only. Each line is a gitleaks fingerprint (commit:file:rule:line).
+# fb9b709: a made-up key the end-to-end test sends to its local mock to check the
+# rejected-key fallback. Moved to REJECTED_KEY in scripts/mock-gateway.mjs since.
+fb9b70982b488dcb14589db67ccb3eb2ff88b8c8:packages/openclaw-provider/scripts/smoke-e2e.mjs:generic-api-key:69
+7800ab041abaed89b37e91340e840e3b49612279:packages/openclaw-provider/scripts/smoke-e2e.mjs:generic-api-key:69

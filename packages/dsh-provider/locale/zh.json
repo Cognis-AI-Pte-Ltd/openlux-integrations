@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenLux",
+    "description": "在模型选择器里加入 OpenLux 的模型。",
+    "detail": "docs/quickstart.zh.md"
+  }
+}
