@@ -10,6 +10,7 @@ Official plugins and configs for using [OpenLux](https://openlux.ai) with open-s
 | --- | --- |
 | [`packages/openclaw-provider`](packages/) | Provider plugin for OpenClaw, published to ClawHub |
 | [`packages/dsh-provider`](packages/dsh-provider) | Provider plugin for DeepSeek Harness, published to npm |
+| [`packages/hermes-provider`](packages/hermes-provider) | Provider plugin for Hermes Agent, listed in the Hermes plugin catalog |
 | [`examples/`](examples/) | Configs for Claude Code, Codex, OpenAI SDK and Anthropic SDK |
 
 For the OpenLux MCP server, see [openlux-mcp](https://github.com/Cognis-AI-Pte-Ltd/openlux-mcp).
