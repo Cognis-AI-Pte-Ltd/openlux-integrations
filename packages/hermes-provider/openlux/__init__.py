@@ -3,7 +3,8 @@
 Registers OpenLux (https://www.openlux.ai) as a provider over its
 OpenAI-compatible Chat Completions endpoint. Credential resolution, the
 ``/model`` picker, ``hermes doctor`` and the ``--provider`` flag all wire up
-from the provider registry, so this plugin touches no core files.
+from the provider registry. The plugin is written against the public
+``hermes_sdk`` surface only and touches no core files.
 
 Two OpenLux-specific behaviours:
 
@@ -28,8 +29,8 @@ import logging
 import urllib.request
 from typing import Any
 
-from providers import register_provider
-from providers.base import ProviderProfile
+from hermes_sdk import Plugin
+from hermes_sdk.providers import ProviderProfile
 
 logger = logging.getLogger(__name__)
 
@@ -217,4 +218,5 @@ PROFILE_FIELDS: dict[str, Any] = {
 
 openlux = OpenLuxProfile(**_supported_kwargs(OpenLuxProfile, PROFILE_FIELDS))
 
-register_provider(openlux)
+plugin = Plugin()
+plugin.provider(openlux)

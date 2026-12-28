@@ -1,7 +1,7 @@
 """Unit tests for the OpenLux Hermes provider profile.
 
-Run from a Hermes Agent checkout's environment (the plugin imports
-``providers``), e.g. ``python -m pytest packages/hermes-provider/tests``.
+Run from a Hermes Agent >= 1.1.0 checkout's environment (the plugin imports
+``hermes_sdk``), e.g. ``python -m pytest packages/hermes-provider/tests``.
 """
 
 from __future__ import annotations
@@ -164,9 +164,9 @@ def test_supported_kwargs_drops_unknown_fields():
     assert kept == {"name": "x"}
 
 
-def test_registered_in_hermes_registry():
-    from providers import get_provider_profile
+def test_publishes_profile_through_sdk_plugin():
+    from hermes_sdk import Plugin
 
-    profile = get_provider_profile("openlux")
-    assert profile is not None
-    assert profile.display_name == "OpenLux"
+    assert isinstance(plugin.plugin, Plugin)
+    assert plugin.plugin.providers == (plugin.openlux,)
+    assert plugin.openlux.display_name == "OpenLux"
