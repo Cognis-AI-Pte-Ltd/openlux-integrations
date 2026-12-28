@@ -5,8 +5,9 @@
 
 Registers OpenLux as a provider over its OpenAI-compatible Chat Completions
 endpoint, so it shows up in `hermes model`, `hermes setup`, `hermes doctor` and
-the `--provider` flag like a built-in provider. The plugin touches no core
-files; it only calls `register_provider`.
+the `--provider` flag like a built-in provider. The plugin uses only the
+public `hermes_sdk` API and touches no core files. Requires Hermes Agent
+1.1.0 or later.
 
 ## Install
 
@@ -69,13 +70,13 @@ Optional: set `OPENLUX_BASE_URL` to route through your own proxy (defaults to
 
 ## Development
 
-The tests import Hermes' `providers` package, so run them from a Hermes Agent
-checkout's environment:
+The tests import `hermes_sdk`, so run them from a Hermes Agent (1.1.0 or
+later) checkout's environment:
 
 ```bash
 cd /path/to/hermes-agent
 uv run --group dev python -m pytest /path/to/openlux-integrations/packages/hermes-provider/tests
-uv run hermes plugins validate /path/to/openlux-integrations/packages/hermes-provider/openlux
+uv run hermes plugins validate --require-sdk /path/to/openlux-integrations/packages/hermes-provider/openlux
 ```
 
 ## License
