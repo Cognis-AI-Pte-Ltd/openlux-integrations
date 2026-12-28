@@ -1,0 +1,6 @@
+name: openlux
+kind: model-provider
+version: 0.1.0
+description: OpenLux — one OpenAI-compatible key for Claude, GPT, Gemini, DeepSeek, GLM, Qwen and more
+author: OpenLux
+requires_hermes: ">=0.21.6"
