@@ -15,10 +15,19 @@ public `hermes_sdk` API and touches no core files. Requires Hermes Agent
 hermes plugins install openlux
 ```
 
-Or from a checkout of this repository:
+Or straight from this repository (`owner/repo/subdirectory` shorthand):
 
 ```bash
-hermes plugins install /path/to/openlux-integrations/packages/hermes-provider/openlux
+hermes plugins install Cognis-AI-Pte-Ltd/openlux-integrations/packages/hermes-provider/openlux
+```
+
+`hermes plugins install` takes a catalog name, a Git URL or `owner/repo`, not
+a plain directory path. To install from a local clone, pass it as a `file://`
+Git URL with the plugin directory after `#` (Hermes warns about `file://`
+sources; the clone must have the change committed):
+
+```bash
+hermes plugins install "file:///path/to/openlux-integrations#packages/hermes-provider/openlux"
 ```
 
 ## Configure
@@ -65,7 +74,9 @@ Optional: set `OPENLUX_BASE_URL` to route through your own proxy (defaults to
   forwards them to the upstream vendor serving the chosen model. Usage is
   billed to your OpenLux account.
 - Makes one request to `https://api.openlux.ai/v1/models` to list models
-  (cached per key for the session).
+  (cached per key for the session; `/model --refresh` or
+  `hermes model --refresh` clears the cache). The request carries your key and
+  never follows a redirect; a redirect is treated like an unreachable catalog.
 - No files read or written, no shell commands, no telemetry.
 
 ## Development

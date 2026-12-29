@@ -17,6 +17,10 @@ Two OpenLux-specific behaviours:
   (``low`` / ``medium`` / ``high``). With no setting the field is omitted and
   the model's own default applies.
 
+The catalog request carries the API key, so it never follows a redirect: a
+3xx answer counts as an unreachable catalog and the key stays with
+``api.openlux.ai``. ``/model --refresh`` drops the per-key catalog cache.
+
 Maintained by OpenLux.
 """
 
@@ -58,6 +62,25 @@ _EFFORT_LADDER = ("minimal", "low", "medium", "high", "xhigh", "max")
 # Per-key catalog cache. The catalog depends on the key's group, so entries are
 # keyed by a hash of the key (the key itself is never stored).
 _CATALOG_CACHE: dict[str, list[str]] = {}
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse every redirect: urllib then raises ``HTTPError`` for the 3xx answer.
+
+    urllib would otherwise re-send the ``Authorization`` header to whatever
+    host the ``Location`` names.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D102
+        return None
+
+
+_CATALOG_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _open_catalog(request: urllib.request.Request, timeout: float):
+    """Open the credentialed catalog request without following redirects."""
+    return _CATALOG_OPENER.open(request, timeout=timeout)
 
 
 def _tags(entry: dict[str, Any]) -> set[str]:
@@ -148,7 +171,7 @@ class OpenLuxProfile(ProviderProfile):
             request.add_header("Authorization", f"Bearer {api_key}")
         request.add_header("Accept", "application/json")
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with _open_catalog(request, timeout) as response:
                 payload = json.loads(response.read().decode())
         except Exception as exc:
             logger.debug("fetch_models(openlux): catalog request failed: %s", type(exc).__name__)
@@ -172,6 +195,10 @@ class OpenLuxProfile(ProviderProfile):
             logger.debug("fetch_models(openlux): catalog filtered to zero models")
             return None
         return models
+
+    def invalidate_catalog_cache(self) -> None:
+        """Drop the per-key catalog cache (``/model --refresh``, ``hermes model --refresh``)."""
+        _CATALOG_CACHE.clear()
 
     def build_api_kwargs_extras(
         self, *, reasoning_config: dict | None = None, **context: Any
