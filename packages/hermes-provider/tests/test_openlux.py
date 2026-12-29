@@ -10,6 +10,8 @@ import importlib.util
 import io
 import json
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -65,7 +67,7 @@ def catalog(monkeypatch):
         calls.append(request)
         return _Response(json.dumps(CATALOG).encode())
 
-    monkeypatch.setattr(plugin.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(plugin, "_open_catalog", fake_urlopen)
     return calls
 
 
@@ -102,7 +104,7 @@ def test_fetch_models_falls_back_when_catalog_unreachable(monkeypatch):
     def boom(request, timeout=None):
         raise OSError("offline")
 
-    monkeypatch.setattr(plugin.urllib.request, "urlopen", boom)
+    monkeypatch.setattr(plugin, "_open_catalog", boom)
     sentinel = ["generic"]
     monkeypatch.setattr(plugin.ProviderProfile, "fetch_models", lambda self, **kw: sentinel)
     assert plugin.openlux.fetch_models(api_key="sk-test") == sentinel
@@ -110,12 +112,91 @@ def test_fetch_models_falls_back_when_catalog_unreachable(monkeypatch):
 
 def test_fetch_models_falls_back_when_filter_empty(monkeypatch):
     monkeypatch.setattr(
-        plugin.urllib.request,
-        "urlopen",
+        plugin,
+        "_open_catalog",
         lambda request, timeout=None: _Response(json.dumps({"data": [{"id": "x", "supported_endpoint_types": ["openai"]}]}).encode()),
     )
     monkeypatch.setattr(plugin.ProviderProfile, "fetch_models", lambda self, **kw: ["generic"])
     assert plugin.openlux.fetch_models(api_key="sk-test") == ["generic"]
+
+
+def test_invalidate_catalog_cache_forces_refetch(catalog):
+    plugin.openlux.fetch_models(api_key="sk-a")
+    plugin.openlux.fetch_models(api_key="sk-a")
+    assert len(catalog) == 1
+    plugin.openlux.invalidate_catalog_cache()
+    assert plugin._CATALOG_CACHE == {}
+    plugin.openlux.fetch_models(api_key="sk-a")
+    assert len(catalog) == 2
+
+
+def _serve(handler_cls):
+    server = HTTPServer(("127.0.0.1", 0), handler_cls)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def test_catalog_request_does_not_follow_redirect(monkeypatch):
+    """A redirect from the catalog URL must not carry the key to another host."""
+    seen_by_target = []
+
+    class Target(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen_by_target.append(self.headers.get("Authorization"))
+            body = json.dumps(CATALOG).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    target = _serve(Target)
+    location = f"http://127.0.0.1:{target.server_port}/v1/models"
+
+    class Redirector(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(302)
+            self.send_header("Location", location)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    redirector = _serve(Redirector)
+    try:
+        monkeypatch.setattr(plugin, "MODELS_URL", f"http://127.0.0.1:{redirector.server_port}/v1/models")
+        monkeypatch.setattr(plugin.ProviderProfile, "fetch_models", lambda self, **kw: ["generic"])
+        assert plugin.openlux.fetch_models(api_key="sk-secret") == ["generic"]
+        assert seen_by_target == []
+        assert plugin._CATALOG_CACHE == {}
+    finally:
+        redirector.shutdown()
+        target.shutdown()
+
+
+def test_catalog_request_without_redirect_reads_catalog(monkeypatch):
+    class Direct(BaseHTTPRequestHandler):
+        def do_GET(self):
+            assert self.headers.get("Authorization") == "Bearer sk-secret"
+            body = json.dumps(CATALOG).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = _serve(Direct)
+    try:
+        monkeypatch.setattr(plugin, "MODELS_URL", f"http://127.0.0.1:{server.server_port}/v1/models")
+        assert plugin.openlux.fetch_models(api_key="sk-secret") == ["claude-sonnet-5-6", "deepseek-v4.1-flash", "list-tags"]
+    finally:
+        server.shutdown()
 
 
 def test_custom_base_url_defers_to_generic_listing(catalog, monkeypatch):
